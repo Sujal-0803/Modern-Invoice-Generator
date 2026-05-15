@@ -1,10 +1,10 @@
-# Invoice Generator - Professional Invoice Creation Tool
+# Modern Invoice Generator - Professional Invoice Creation Tool
 
 ## Overview
 
-Invoice Generator is a comprehensive invoicing solution that allows businesses to create professional invoices quickly and efficiently. This project includes a responsive web application with multiple pages for different functionalities, all designed with a modern UI and seamless user experience.
+Modern Invoice Generator is a comprehensive invoicing solution that allows businesses to create professional invoices quickly and efficiently. This project includes a responsive web application with multiple pages for different functionalities, all designed with a modern UI and seamless user experience.
 
-![Invoice Generator Preview](https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?auto=format&fit=crop&w=1200&h=600&q=80)
+![Modern Invoice Generator Preview](https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?auto=format&fit=crop&w=1200&h=600&q=80)
 
 ## Features
 
@@ -52,23 +52,23 @@ Invoice Generator is a comprehensive invoicing solution that allows businesses t
    cd invoice-generator
    ```
 3. Open any page in your browser:
-   - `index.php` - Home page
-   - `about.php` - About page
-   - `service.php` - Services page
-   - `working.php` - How It Works page
-   - `Contact.php` - Contact page
+   - `index.html` - Home page
+   - `about.html` - About page
+   - `service.html` - Services page
+   - `working.html` - How It Works page
+   - `Contact.html` - Contact page
    - `invoice.php` - Invoice Generator (main tool)
 
 ## Project Structure
 
 ```
 invoice-generator/
-├── index.php          # Home page
-├── about.php          # About page
-├── service.php        # Services page
-├── working.php        # How It Works page
+├── index.html          # Home page
+├── about.html          # About page
+├── service.html        # Services page
+├── working.html        # How It Works page
 ├── invoice.php        # Invoice Generator (main tool)
-├── Contact.php        # Contact Page
+├── Contact.html       # Contact Page
 ├── README.md          # Project documentation
 └── assets/            # Additional resources (optional)
     ├── images/        # Image assets
