@@ -134,8 +134,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 For questions or support, please contact:
 
 - Email: support@invoicesimple.com
-- Phone: +91 98765 43210
-- Address: Amravati, Maharashtra, India
+- Phone: +91 79728 91795
+- Address: Pune, Maharashtra, India
 
 ---
 
