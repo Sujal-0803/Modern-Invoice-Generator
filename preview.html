@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <title>Invoice Preview</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .invoice-container {
+            width: 700px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ccc;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #6a1b9a;
+        }
+
+        .logo {
+            max-width: 150px;
+            max-height: 80px;
+            object-fit: contain;
+        }
+
+        .info-section {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .info-box {
+            width: 48%;
+        }
+
+        .info-box h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #6a1b9a;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #6a1b9a;
+        }
+
+        .info-box p {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .invoice-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .detail-item span {
+            display: block;
+        }
+
+        .detail-item .label {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .detail-item .value {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .items-table th,
+        .items-table td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .items-table th {
+            background-color: #6a1b9a;
+            color: white;
+        }
+
+        .totals {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 30px;
+        }
+
+        .totals-table {
+            /* width: 50%; */
+            border-collapse: collapse;
+        }
+
+        .totals-table td {
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        .totals-table .total-row td {
+            font-weight: bold;
+            font-size: 16px;
+            border-top: 2px solid #6a1b9a;
+        }
+
+        .notes,
+        .signature-section,
+        .photos-section {
+            margin-bottom: 30px;
+        }
+
+        .notes p {
+            font-size: 14px;
+            background-color: #f9f9f9;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .signature-img {
+            max-width: 200px;
+            max-height: 100px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .photo-img {
+            max-width: 100%;
+            max-height: 300px;
+            border: 1px solid #ccc;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+        }
+
+        .button-container {
+            margin-top: 30px;
+            display: flex;
+            gap: 15rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .button:hover {
+            opacity: 0.9;
+        }
+
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(255, 255, 255, 0.8);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .spinner {
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid #6a1b9a;
+            /* Match your theme */
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media print {
+            #content-to-zoom {
+                transform: scale(0.3);
+                transform-origin: top left;
+            }
+
+            #zoom-controls {
+                display: none;
+            }
+        }
+
+        @media print {
+            #content-to-zoom {
+                transform: scale(0.3);
+                transform-origin: top left;
+            }
+
+            #zoom-controls {
+                display: none;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+    <div class="button-container">
+        <button onclick="window.print()" class="button no-print">Download PDF</button>
+        <a href="invoice.html" class="button no-print">Back to Form</a>
+    </div>
+    <div id="loader" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <script>
+        function downloadPDF() {
+            const element = document.getElementById('invoice');
+
+            setTimeout(() => {
+                html2pdf().set({
+                    margin: 0.0,
+                    filename: 'invoice.pdf',
+                    image: {
+                        type: 'jpeg',
+                        quality: 100
+                    },
+                    html2canvas: {
+                        scale: 2
+                    },
+                    jsPDF: {
+                        unit: 'in',
+                        format: 'a4',
+                        orientation: 'portrait'
+                    }
+                }).from(element).save();
+            }, 500); // wait for images to fully render
+        }
+    </script>
+
+</body>
+</html>
